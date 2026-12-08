@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffe8f0">
+  <meta name="description" content="A little thank-you surprise made with love for Abhina Cyra.">
+  <title>For Abhina Cyra 💗</title>
+  <style>
+    :root {
+      --pink: #ff8fb3;
+      --deep: #b84f78;
+      --cream: #fff8f1;
+      --ink: #754454;
+      --soft: #ffe8f0;
+      --rose: #ffd2df;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; min-height: 100vh; overflow-x: hidden;
+      color: var(--ink); font-family: Georgia, "Trebuchet MS", sans-serif;
+      background:
+        radial-gradient(circle at 12% 12%, #fff 0 3px, transparent 4px),
+        radial-gradient(circle at 88% 25%, #fff 0 4px, transparent 5px),
+        linear-gradient(145deg, #fff4f7, #ffe4ed 52%, #fff5eb);
+      background-size: 90px 90px, 120px 120px, auto;
+    }
+    button { font: inherit; }
+    .page { width: min(920px, 100%); margin: auto; padding: 28px 18px 70px; position: relative; }
+    .topline { text-align: center; color: #c06b88; letter-spacing: .16em; text-transform: uppercase; font: 700 11px/1.5 Arial,sans-serif; }
+    h1 { margin: 12px 0 8px; text-align: center; color: var(--deep); font-size: clamp(2.2rem, 8vw, 4.2rem); line-height: 1.05; }
+    .subtitle { text-align: center; margin: 0 auto 22px; max-width: 560px; font-size: 1.05rem; line-height: 1.7; }
+    .bear-scene { display:flex; justify-content:center; align-items:end; gap:12px; margin: 12px auto 8px; }
+    .bear { font-size: clamp(4rem, 14vw, 7rem); filter: drop-shadow(0 8px 4px #b84f7820); animation: bob 3s ease-in-out infinite; }
+    .bear.small { font-size: clamp(2.7rem, 9vw, 4rem); animation-delay: -.8s; }
+    @keyframes bob { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-10px) rotate(2deg); } }
+    .card { background: #ffffffc9; border: 1px solid #fff; border-radius: 28px; padding: clamp(18px, 5vw, 34px); box-shadow: 0 18px 50px #a84e6b18; backdrop-filter: blur(8px); }
+    .envelope-area { text-align:center; padding: 10px 0 4px; }
+    .hint { font: 700 12px Arial,sans-serif; color:#bb6b86; letter-spacing:.08em; text-transform:uppercase; }
+    .envelope-button { border:0; background:transparent; cursor:pointer; display:block; margin: 14px auto 8px; padding:0; width:min(280px, 78vw); transition:transform .25s; }
+    .envelope-button:hover { transform: translateY(-5px) scale(1.02); }
+    .envelope { position:relative; height:176px; background:#f7a9c1; border-radius:12px; box-shadow:0 13px 25px #9c4b6525; overflow:visible; }
+    .envelope:before { content:""; position:absolute; inset:0; background:linear-gradient(140deg,transparent 49.5%,#ef8eae 50%) left/50% 100% no-repeat,linear-gradient(220deg,transparent 49.5%,#f4a0ba 50%) right/50% 100% no-repeat; border-radius:12px; }
+    .flap { position:absolute; top:0; left:0; width:100%; height:100%; background:#fbc0d1; clip-path:polygon(0 0,100% 0,50% 57%); transform-origin:top; transition:transform .8s ease; z-index:3; }
+    .letter-peek { position:absolute; left:8%; width:84%; height:130px; bottom:16px; background:#fffaf6; border-radius:8px; transition:transform .8s ease; z-index:1; display:grid; place-items:center; color:#c15e83; font-size:2rem; }
+    .pocket { position:absolute; inset:0; z-index:2; background:linear-gradient(145deg,transparent 49.5%,#e987a7 50%) left/50% 100% no-repeat,linear-gradient(215deg,transparent 49.5%,#ed96b1 50%) right/50% 100% no-repeat; clip-path:polygon(0 0,50% 57%,100% 0,100% 100%,0 100%); border-radius:12px; }
+    .seal { position:absolute; z-index:4; left:50%; top:53%; transform:translate(-50%,-50%); background:#fff0f5; width:44px; height:44px; display:grid; place-items:center; border-radius:50%; color:#d64f82; font-size:22px; box-shadow:0 3px 10px #8e3c5b30; transition:opacity .3s; }
+    .envelope-button.opened .flap { transform:rotateX(180deg); z-index:0; }
+    .envelope-button.opened .letter-peek { transform:translateY(-105px); }
+    .envelope-button.opened .seal { opacity:0; }
+    .tap { margin:12px 0 0; color:#a75a76; font-size:.95rem; }
+    .letter { display:none; margin-top:28px; animation: rise .8s ease both; }
+    .letter.show { display:block; }
+    @keyframes rise { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:translateY(0); } }
+    .letter h2 { color:var(--deep); text-align:center; margin:0 0 20px; font-size:clamp(1.6rem,5vw,2.2rem); }
+    .letter p { font-size:1.04rem; line-height:1.9; margin:0 0 15px; }
+    .signature { text-align:right; color:#b34d75; font-weight:bold; margin-top:24px!important; }
+    .divider { text-align:center; color:#e17b9d; letter-spacing:.35em; margin:24px 0; }
+    .surprise { display:none; text-align:center; margin-top:24px; padding:28px 18px; border-radius:24px; background:linear-gradient(135deg,#fff0f5,#fff9ef); border:1px dashed #ed9ab5; }
+    .surprise.show { display:block; animation:rise .9s ease both; }
+    .surprise .big-heart { font-size:clamp(3.5rem,13vw,6rem); animation: heartbeat 1.2s infinite; display:inline-block; }
+    @keyframes heartbeat { 0%,100%{transform:scale(1)} 15%{transform:scale(1.18)} 30%{transform:scale(1)} 45%{transform:scale(1.12)} }
+    .surprise h2 { color:#c34f7b; font-size:clamp(2rem,7vw,3.2rem); margin:8px 0; }
+    .surprise p { line-height:1.7; }
+    .controls { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin:20px 0 0; }
+    .btn { border:0; border-radius:999px; padding:13px 20px; background:#d9638c; color:white; cursor:pointer; box-shadow:0 6px 15px #bc557c30; transition:transform .2s,background .2s; }
+    .btn:hover { transform:translateY(-2px); background:#c84e7b; }
+    .btn.secondary { background:#fff; color:#b44f76; border:1px solid #f4bfd0; box-shadow:none; }
+    footer { text-align:center; margin-top:32px; color:#b8758c; font-size:.85rem; }
+    .float-heart { position:fixed; bottom:-35px; z-index:0; pointer-events:none; animation:floatUp linear forwards; opacity:.75; }
+    @keyframes floatUp { to { transform:translateY(-115vh) rotate(35deg); opacity:0; } }
+    .sparkle { color:#e88aaa; }
+    .music-note { font-size:.9rem; color:#ad6480; text-align:center; margin-top:10px; }
+    @media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation-duration:.01ms!important; animation-iteration-count:1!important; scroll-behavior:auto!important; transition-duration:.01ms!important; } }
+  </style>
+</head>
+<body>
+  <audio id="bgMusic" src="rathinamo.mp3" preload="none" loop></audio>
+
+  <main class="page">
+    <div class="topline">A tiny surprise made with love</div>
+    <h1>For You, Abhina Cyra 💗</h1>
+    <p class="subtitle">A little thank-you, wrapped in hugs, teddy bears, and all the love in my heart.</p>
+
+    <div class="bear-scene" aria-label="Cute teddy bears">
+      <span class="bear small">🧸</span><span class="bear">💗</span><span class="bear small">🧸</span>
+    </div>
+
+    <section class="card envelope-area" aria-label="Open your letter">
+      <div class="hint">Especially for you</div>
+      <button class="envelope-button" id="envelopeButton" aria-label="Open the love letter">
+        <div class="envelope">
+          <div class="letter-peek">💌</div>
+          <div class="flap"></div>
+          <div class="pocket"></div>
+          <div class="seal">♥</div>
+        </div>
+      </button>
+      <p class="tap" id="tapText">Tap the envelope to open your little letter ✨</p>
+      <div class="controls">
+        <button class="btn" id="openButton">Open my letter 💌</button>
+        <button class="btn secondary" id="musicButton">♫ Play Rathinamo</button>
+      </div>
+      <p class="music-note" id="musicStatus">Music is optional — tap play whenever you like 🎵</p>
+    </section>
+
+    <section class="card letter" id="letter">
+      <h2>To My Dearest Abhina Cyra 🌷</h2>
+      <p>My love,</p>
+      <p>I wanted to make something special just for you, because a simple “thank you” never feels like enough for everything you mean to me.</p>
+      <p>Thank you for loving me, caring for me, understanding me, and accepting me as I am. Thank you for staying beside me through my difficult days, even when things were not easy. Your love and support mean more to me than I can ever explain.</p>
+      <p>Thank you for bringing happiness into my life. You make ordinary moments feel special, make me smile when I need it most, and give me beautiful memories that I will always treasure.</p>
+      <p>I appreciate every little thing — your messages, your time, your patience, your kindness, our conversations, and all the efforts you make. Even if I don't say it every time, please know that I notice them and keep them close to my heart.</p>
+      <p>I know I'm not perfect, and I may make mistakes sometimes. I'm sorry for the moments I haven't understood you or shown my appreciation properly. I want to keep learning, listening, respecting you, and making you feel as loved as you make me feel.</p>
+      <p>Thank you for being there in the happy moments and the hard ones. Thank you for being you. I'm truly grateful that our paths crossed, and I hope we keep creating many more lovely memories together.</p>
+      <div class="divider">♡ ✧ ♡ ✧ ♡</div>
+      <p>Always remember: you are special, you are appreciated, and you are loved more than these words can show.</p>
+      <p class="signature">With all my love,<br>MAVERICK ❤️</p>
+      <div class="controls">
+        <button class="btn" id="surpriseButton">One last little surprise 🥹</button>
+      </div>
+    </section>
+
+    <section class="surprise" id="surprise">
+      <div class="big-heart">❤️</div>
+      <h2>I LOVE YOU, ABHINA!</h2>
+      <p>Thank you for being my favourite person and a beautiful part of my story.</p>
+      <div style="font-size:2.5rem">🧸 💗 🧸</div>
+      <p><strong>Forever grateful for you — MAVERICK</strong></p>
+    </section>
+
+    <footer>Made with a whole lot of love, just for Abhina Cyra <span class="sparkle">✧</span></footer>
+  </main>
+
+  <script>
+    const envelopeButton = document.getElementById('envelopeButton');
+    const openButton = document.getElementById('openButton');
+    const letter = document.getElementById('letter');
+    const tapText = document.getElementById('tapText');
+    const surpriseButton = document.getElementById('surpriseButton');
+    const surprise = document.getElementById('surprise');
+    const musicButton = document.getElementById('musicButton');
+    const musicStatus = document.getElementById('musicStatus');
+
+    function openLetter() {
+      envelopeButton.classList.add('opened');
+      letter.classList.add('show');
+      tapText.textContent = 'A little message, from my heart to yours 💗';
+      openButton.textContent = 'Letter opened ❤️';
+      setTimeout(() => letter.scrollIntoView({ behavior: 'smooth', block: 'start' }), 250);
+      burstHearts(12);
+      if (bgMusic.paused) startMusic();
+    }
+    envelopeButton.addEventListener('click', openLetter);
+    openButton.addEventListener('click', openLetter);
+
+    surpriseButton.addEventListener('click', () => {
+      surprise.classList.add('show');
+      surprise.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      burstHearts(24);
+    });
+
+    function burstHearts(count) {
+      const symbols = ['💗','💕','💖','❤️','🩷','✨'];
+      for (let i = 0; i < count; i++) {
+        const heart = document.createElement('span');
+        heart.className = 'float-heart';
+        heart.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.fontSize = (15 + Math.random() * 22) + 'px';
+        heart.style.animationDuration = (4 + Math.random() * 4) + 's';
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 8500);
+      }
+    }
+    setInterval(() => {
+      if (document.visibilityState === 'visible') burstHearts(1);
+    }, 1300);
+
+    // Plays the Rathinamo MP3 supplied for this website.
+    const bgMusic = document.getElementById('bgMusic');
+    async function startMusic() {
+      try {
+        await bgMusic.play();
+        musicButton.textContent = 'Ⅱ Pause Rathinamo';
+        musicStatus.textContent = 'Now playing Rathinamo for you 🎶';
+      } catch (error) {
+        musicStatus.textContent = 'Tap the music button once more to play Rathinamo 🎵';
+      }
+    }
+    function stopMusic() {
+      bgMusic.pause();
+      musicButton.textContent = '♫ Play Rathinamo';
+      musicStatus.textContent = 'Rathinamo paused. Tap play whenever you like 💗';
+    }
+    musicButton.addEventListener('click', () => bgMusic.paused ? startMusic() : stopMusic());
+  </script>
+</body>
+</html>
